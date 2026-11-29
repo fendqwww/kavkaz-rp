@@ -83,7 +83,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Onest,system-ui,"
 <div id="start">
   <div class="card">
     <h1>KAVKAZ Drift</h1>
-    <p>Прототип физики. Нужно понять, нравится ли, как едет машина.</p>
+    <p>Прототип. Машина: BMW 7 (F01), настоящая модель.</p>
     <ul>
       <li>Газ и поворот на скорости: машина идёт боком и копит очки. Чем дольше и под большим углом, тем больше множитель.</li>
       <li>Ручник резко срывает зад. Помощь руля сама выравнивает занос, её можно выключить в тюнинге.</li>
@@ -91,11 +91,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Onest,system-ui,"
       <li>Клавиатура: стрелки или WASD, пробел ручник, R сброс.</li>
     </ul>
     <button id="playBtn" type="button">Играть</button>
+    <p style="margin:12px 0 0;font-size:11px">Модель «BMW 7-Series Sedan (F01)», автор Mona x Supercars (sketchfab.com/Car2022), лицензия CC-BY 4.0.</p>
   </div>
 </div>
 <div id="fail" hidden><div class="card"><h1>Не загрузился 3D</h1><p>Не удалось подгрузить графическую библиотеку. Проверь интернет и открой страницу заново.</p></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 (function(){
 if(typeof THREE==='undefined'){document.getElementById('fail').hidden=false;document.getElementById('start').hidden=true;return;}
@@ -117,7 +119,7 @@ gr.addColorStop(0,'#18212f');gr.addColorStop(.5,'#34405a');gr.addColorStop(.82,'
 g.fillStyle=gr;g.fillRect(0,0,4,256);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t})();
 scene.fog=new THREE.Fog(0x8a8590,140,720);
 var cam=new THREE.PerspectiveCamera(60,1,.1,1500);
-scene.add(new THREE.HemisphereLight(0xc4d2ff,0x3a3328,.95));
+scene.add(new THREE.HemisphereLight(0xc4d2ff,0x3a3328,.6));
 var sun=new THREE.DirectionalLight(0xffe0bd,1.15);sun.position.set(-60,90,40);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);var sc=sun.shadow.camera;sc.left=-22;sc.right=22;sc.top=22;sc.bottom=-22;sc.near=10;sc.far=260;
 scene.add(sun);scene.add(sun.target);
@@ -173,7 +175,7 @@ function sideShape(pts,w){
   var g=new THREE.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);return g}
 var COLORS=[['Графит',0x2a2d31],['Белая',0xe4e6e8],['Серебро',0x9aa0a6],['Бордо',0x5a1822],['Тёмно-зелёная',0x1c3b2b]];
 var TINTS=[['лёгкая',.42,0x20262d],['средняя',.78,0x12161a],['чёрная',.97,0x050607]];
-var RIDES=[['лежа',.0],['обычно',.16],['высоко',.34]];
+var RIDES=[['лежа',-.11],['обычно',0],['высоко',.13]];var rideBase=.16;var wheelR=.34;
 var bodyMat=new THREE.MeshStandardMaterial({color:COLORS[0][1],roughness:.32,metalness:.45});
 var glassMat=new THREE.MeshStandardMaterial({color:TINTS[1][2],roughness:.08,metalness:.6,transparent:true,opacity:TINTS[1][1]});
 var darkMat=new THREE.MeshStandardMaterial({color:0x0c0d0e,roughness:.7});
@@ -201,6 +203,39 @@ var wheels=[];var tireMat=new THREE.MeshStandardMaterial({color:0x101112,roughne
   var rim=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,10),rimMat);rim.rotation.z=Math.PI/2;
   tire.castShadow=true;spin.add(tire);spin.add(rim);pivot.add(spin);carRoot.add(pivot);wheels.push({pivot:pivot,spin:spin,front:!!p[2]})});
 
+/* окружение для отражений на кузове */
+(function(){var es=new THREE.Scene(),geo=new THREE.SphereGeometry(40,24,16),pos=geo.attributes.position,cols=[],c=new THREE.Color();
+ for(var i=0;i<pos.count;i++){var y=pos.getY(i)/40;if(y>0)c.setRGB(.34,.42,.6).lerp(new THREE.Color(.75,.85,1.1),y);else c.setRGB(.2,.19,.18).multiplyScalar(1+y*.5);cols.push(c.r,c.g,c.b)}
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));es.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+ var sm=new THREE.Mesh(new THREE.SphereGeometry(4,8,8),new THREE.MeshBasicMaterial({color:0xfff0d0}));sm.position.set(-25,22,15);es.add(sm);
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(es,.02).texture})();
+
+/* настоящая модель: BMW 7 (F01). колёса отдельные детали, краска WhiteCar, стёкла Glass */
+var modelOK=false;
+(function(){
+ var modelG=new THREE.Group();
+ new THREE.GLTFLoader().load('models/bmw7/scene.gltf',function(g){
+  var m=g.scene,V=new THREE.Vector3(),corners={FL:[],FR:[],RL:[],RR:[]};
+  var keepP=carRoot.position.clone(),keepR=carRoot.rotation.y;carRoot.position.set(0,0,0);carRoot.rotation.set(0,0,0);bodyG.position.y=0;tilt.rotation.set(0,0,0);
+  bodyG.children.slice().forEach(function(ch){ch.visible=false});
+  bodyG.add(modelG);modelG.add(m);
+  m.traverse(function(o){if(!o.isMesh)return;o.castShadow=true;var mt=/^(FL|FR|RL|RR)\d*_/.exec(o.name);if(mt)corners[mt[1]].push(o);
+   var n=o.material&&o.material.name;if(n==='WhiteCar')o.material=bodyMat;else if(n==='Glass')o.material=glassMat});
+  carRoot.updateMatrixWorld(true);
+  function cz(arr){var b=new THREE.Box3();arr.forEach(function(o){b.expandByObject(o)});return b.getCenter(V).z}
+  var fz=(cz(corners.FL)+cz(corners.FR))/2,rz=(cz(corners.RL)+cz(corners.RR))/2;
+  if(fz<rz){modelG.rotation.y=Math.PI;carRoot.updateMatrixWorld(true)}
+  var bb=new THREE.Box3().setFromObject(m),ct=bb.getCenter(new THREE.Vector3());
+  modelG.position.set(-ct.x,-bb.min.y,-ct.z);carRoot.updateMatrixWorld(true);
+  carRoot.remove.apply(carRoot,wheels.map(function(w){return w.pivot}));wheels.length=0;
+  ['FL','FR','RL','RR'].forEach(function(k){
+   var b=new THREE.Box3();corners[k].forEach(function(o){b.expandByObject(o)});var c=b.getCenter(new THREE.Vector3()),r=(b.max.y-b.min.y)/2;if(r>.2&&r<.6)wheelR=r;
+   var pivot=new THREE.Group(),spin=new THREE.Group();pivot.position.copy(carRoot.worldToLocal(c));carRoot.add(pivot);pivot.add(spin);carRoot.updateMatrixWorld(true);
+   corners[k].forEach(function(o){spin.attach(o)});wheels.push({pivot:pivot,spin:spin,front:k[0]==='F'})});
+  carRoot.position.copy(keepP);carRoot.rotation.y=keepR;rideBase=0;modelOK=true;toast('Модель загружена','ok')
+ },undefined,function(){toast('Модель не загрузилась, показываю простую','bad')});
+})();
+
 /* ---------- след и дым ---------- */
 var skidN=900,skid=new THREE.InstancedMesh(new THREE.PlaneGeometry(.26,.8).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x08090a,transparent:true,opacity:.5,depthWrite:false}),skidN);
 var dm=new THREE.Object3D();dm.scale.set(0,0,0);dm.updateMatrix();for(var i=0;i<skidN;i++)skid.setMatrixAt(i,dm.matrix);
@@ -211,7 +246,7 @@ var smokeI=0;
 function puff(x,y,z,vx,vz){var p=smoke[smokeI++%smoke.length];p.age=0;p.life=1.1+Math.random()*.5;p.vx=vx*.25+(Math.random()-.5)*1.2;p.vy=.9+Math.random()*.7;p.vz=vz*.25+(Math.random()-.5)*1.2;p.s.position.set(x,y,z);p.s.scale.set(.7,.7,1);p.s.visible=true}
 
 /* ---------- состояние ---------- */
-var st={x:0,z:-60,th:0,vx:0,vz:0,steer:0,ride:RIDES[1][1],tiltX:0,tiltZ:0,aF:0,shake:0,camTh:0,spin:0};
+var st={x:0,z:-60,th:0,vx:0,vz:0,steer:0,ride:0,tiltX:0,tiltZ:0,aF:0,shake:0,camTh:0,spin:0};
 var tune={ride:1,color:0,tint:1,assist:true,sound:true};
 var inp={left:false,right:false,gas:false,brake:false,hand:false};
 var score=0,best=0;try{best=parseInt(localStorage.getItem('kz-drift-best')||'0',10)||0}catch(e){}
@@ -328,8 +363,8 @@ function frame(now){
   carRoot.position.set(st.x,0,st.z);carRoot.rotation.y=st.th;
   var tz=-clamp(st.steer*info.fF*.0023,-.075,.075),tx=-clamp(st.aF*.0032,-.05,.05);
   st.tiltZ=lerp(st.tiltZ,tz,1-Math.exp(-dt*8));st.tiltX=lerp(st.tiltX,tx,1-Math.exp(-dt*8));
-  tilt.rotation.set(st.tiltX,0,st.tiltZ);bodyG.position.y=st.ride;
-  var steerAng=-st.steer*.5;st.spin+=info.fF/.34*dt;
+  tilt.rotation.set(st.tiltX,0,st.tiltZ);bodyG.position.y=rideBase+st.ride;
+  var steerAng=-st.steer*.5;st.spin+=info.fF/wheelR*dt;
   wheels.forEach(function(w){w.spin.rotation.x=st.spin;if(w.front)w.pivot.rotation.y=steerAng});
   tailMat.color.setHex(inp.brake?0xff3b30:0x8e1d1d);
   carRoot.updateMatrixWorld(true);

@@ -28,3 +28,6 @@ resources/[[]kavkaz[]]/kavkaz_world/images/local/
 setup/retex/preview/
 *.blend1
 resources/[[]maps[]]/
+
+# сторонние модели игры не кладём в git
+game/drift-proto/models/
