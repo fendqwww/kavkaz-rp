@@ -31,3 +31,4 @@ resources/[[]maps[]]/
 
 # сторонние модели игры не кладём в git
 game/drift-proto/models/
+game/drift-proto/v2/models/
