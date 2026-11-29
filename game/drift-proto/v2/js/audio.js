@@ -31,7 +31,7 @@
     [N.a, N.b, N.c, N.lfo, N.rasp, N.tire, N.tireL, N.turbo].forEach(function (o) { o.start(); });
     setCar(spec);
   }
-  var bufs = {}, G = { buf: null, idle: null, next: 0, idleSrc: null };
+  var bufs = {}, G = { buf: null, idle: null, next: 0, idleSrc: null }, WIN = new Float32Array(32).map(function (_, i) { return Math.sin(Math.PI * i / 31); }), TIRE = { s: null, b: null };
   function getBuf(name) {
     if (bufs[name]) return bufs[name];
     bufs[name] = fetch('sounds/' + name + '.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return new Promise(function (ok, no) { ctx.decodeAudioData(ab, ok, no); }); });
@@ -48,18 +48,23 @@
     }, function () { });
   }
   function grain(t, pos, amp) {
-    var L = .09, src = ctx.createBufferSource(), g = ctx.createGain();
-    src.buffer = G.buf; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + L / 2); g.gain.linearRampToValueAtTime(0, t + L);
+    var L = .13, src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = G.buf; g.gain.value = 0; g.gain.setValueCurveAtTime(WIN.map(function (v) { return v * amp; }), t, L);
     src.connect(g); g.connect(N.gr);
-    var off = Math.max(0, Math.min(G.buf.duration - L - .01, pos + (Math.random() - .5) * .014));
+    var off = Math.max(0, Math.min(G.buf.duration - L - .01, pos + (Math.random() - .5) * .008));
     src.start(t, off, L + .01);
+  }
+  function tireLoops() {
+    if (TIRE.s) return;
+    TIRE.s = { g: ctx.createGain() }; TIRE.b = { g: ctx.createGain() }; TIRE.s.g.gain.value = 0; TIRE.b.g.gain.value = 0; TIRE.s.g.connect(N.master); TIRE.b.g.connect(N.master);
+    [['tire', TIRE.s], ['burn', TIRE.b]].forEach(function (x) { getBuf(x[0]).then(function (b) { var src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = .15; src.loopEnd = b.duration - .15; src.connect(x[1].g); src.start(0, Math.random() * 1); x[1].src = src; }, function () { }); });
   }
   function setCar(s) {
     spec = s; if (!ctx || !s) return;
     var cyl = s.cyl;
     N.ga.gain.value = cyl >= 8 ? .55 : .5; N.gb.gain.value = cyl === 4 ? .18 : cyl === 8 ? .6 : .35; N.gc.gain.value = cyl === 4 ? .22 : cyl === 12 ? .25 : .08;
     N.lfoG.gain.value = cyl === 8 ? .38 : cyl === 4 ? .12 : .06; N.sh.curve = shaper(ctx, cyl === 4 ? 9 : 5).curve;
-    loadSamples(s);
+    loadSamples(s); tireLoops();
   }
   function pop(t0, big) {
     var s = ctx.createBufferSource(); s.buffer = N.nb; var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 600 + Math.random() * 500; f.Q.value = 1.5;
@@ -88,7 +93,7 @@
       N.idleG.gain.setTargetAtTime(live ? .55 * idleMix + .05 : 0, t, .08);
       N.grLP.frequency.setTargetAtTime(thr > .2 ? 9000 : 1600 + rpm * .25, t, .08);
       if (G.next < t) G.next = t;
-      while (G.next < t + .12) { grain(G.next, pos, .9); G.next += .045; }
+      while (G.next < t + .14) { grain(G.next, pos, .75); G.next += .065; }
     }
     N.raspF.frequency.setTargetAtTime(f * 3, t, k); N.raspG.gain.setTargetAtTime(live && !useS ? .015 + .04 * thr * rpm / spec.red : 0, t, .05);
     var turbo = spec.cyl >= 8 && spec.id !== 'bmw7';
@@ -96,7 +101,10 @@
     // сброс газа на высоких оборотах: отстрелы и «пшик» турбины
     if (live && last.thr > .6 && thr < .2 && rpm > spec.red * .55) { var n = 2 + Math.random() * 4 | 0; for (var i = 0; i < n; i++) pop(t + .05 + i * (.05 + Math.random() * .08), i === 0); if (turbo) blowoff(t + .02); }
     popT -= 1 / 60; if (live && thr < .1 && rpm > spec.red * .6 && popT <= 0 && Math.random() < .04) { pop(t, false); popT = .15; }
-    var slip = st.slip; N.tireG.gain.setTargetAtTime(live ? Math.min(.16, Math.max(0, slip - .12) * .2) : 0, t, .05);
+    var slip = st.slip, rec = !!(TIRE.s && TIRE.s.src);
+    N.tireG.gain.setTargetAtTime(live && !rec ? Math.min(.16, Math.max(0, slip - .12) * .2) : 0, t, .05);
+    if (rec) { TIRE.s.g.gain.setTargetAtTime(live ? Math.min(.55, Math.max(0, st.lat - .2) * .32) : 0, t, .06); TIRE.s.src.playbackRate.setTargetAtTime(.85 + Math.min(.35, st.lat * .04), t, .1);
+      TIRE.b.g.gain.setTargetAtTime(live && st.spin ? .45 : 0, t, .08); }
     last.thr = thr; last.rpm = rpm; last.gear = st.gear;
   }
   root.KZAudio = { ctx: function () { return ctx; }, master: function () { return N.master; }, hiss: function (dur) { if (!ctx) return; var t = ctx.currentTime, b = ctx.createBufferSource(); b.buffer = N.nb; var f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800; var g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .05); g.gain.setTargetAtTime(0, t + dur * .7, dur * .25); b.connect(f); f.connect(g); g.connect(N.master); b.start(t, Math.random()); b.stop(t + dur + .6); }, init: init, setCar: setCar, update: update, mute: function (m) { on = !m; }, get on() { return on; } };

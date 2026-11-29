@@ -30,6 +30,14 @@
         var up = function () { g.classList.remove('down'); hold(k[1], false); };
         g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); g.addEventListener('lostpointercapture', up);
       });
+      // крупные кнопки под пультом: на телефоне по ручкам и мелким клавишам не попасть
+      var row = document.createElement('div'); row.className = 'hzrow';
+      [['WAIL', function () { if (!st.power) power(true); setMode(2); }], ['YELP', function () { if (!st.power) power(true); setMode(1); }], ['HI-LO', function () { if (!st.power) power(true); setMode(0); }], ['ВЫКЛ', function () { setMode(3); power(false); }]].forEach(function (b) {
+        var e = document.createElement('button'); e.textContent = b[0]; e.className = 'hzb'; e.setAttribute('data-m', b[0]); e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); b[1](); }); row.appendChild(e); });
+      [['MAN', 'man'], ['HORN', 'horn']].forEach(function (b) { var e = document.createElement('button'); e.textContent = b[0]; e.className = 'hzb hold';
+        e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); try { e.setPointerCapture(ev.pointerId); } catch (_) { } e.classList.add('on'); if (!st.power) power(true); hold(b[1], true); });
+        var up = function () { e.classList.remove('on'); hold(b[1], false); }; e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up); e.addEventListener('lostpointercapture', up); row.appendChild(e); });
+      box.appendChild(row);
       root.KZSgu._cb = onChange; draw();
     });
   }
@@ -39,6 +47,7 @@
     svg.querySelector('#modeRot').style.transform = 'rotate(' + ANG[st.mode] + 'deg)';
     svg.querySelector('#volRot').style.transform = 'rotate(' + (st.power ? 90 : -150) + 'deg)';
     svg.querySelectorAll('.mode-dot').forEach(function (d) { d.classList.toggle('on', st.power && +d.getAttribute('data-i') === st.mode); });
+    var names = ['HI-LO', 'YELP', 'WAIL']; document.querySelectorAll('.hzb[data-m]').forEach(function (b) { var m = b.getAttribute('data-m'); b.classList.toggle('on', m === 'ВЫКЛ' ? !st.power : st.power && names[st.mode] === m); });
     if (root.KZSgu._cb) root.KZSgu._cb(active());
   }
   function active() { return st.power && (st.mode < 3 || st.man); }
