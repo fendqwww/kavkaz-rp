@@ -214,13 +214,13 @@ var wheels=[];var tireMat=new THREE.MeshStandardMaterial({color:0x101112,roughne
 var modelOK=false;
 (function(){
  var modelG=new THREE.Group();
- new THREE.GLTFLoader().load('models/bmw7/scene.gltf',function(g){
+ new THREE.GLTFLoader().load('models/bmw7/scene.json',function(g){
   var m=g.scene,V=new THREE.Vector3(),corners={FL:[],FR:[],RL:[],RR:[]};
   var keepP=carRoot.position.clone(),keepR=carRoot.rotation.y;carRoot.position.set(0,0,0);carRoot.rotation.set(0,0,0);bodyG.position.y=0;tilt.rotation.set(0,0,0);
   bodyG.children.slice().forEach(function(ch){ch.visible=false});
   bodyG.add(modelG);modelG.add(m);
   m.traverse(function(o){if(!o.isMesh)return;o.castShadow=true;var mt=/^(FL|FR|RL|RR)\d*_/.exec(o.name);if(mt)corners[mt[1]].push(o);
-   var n=o.material&&o.material.name;if(n==='WhiteCar')o.material=bodyMat;else if(n==='Glass')o.material=glassMat});
+   var n=o.material&&o.material.name;if(n==='WhiteCar')o.material=bodyMat;else if(n==='Glass'||n==='Material.001')o.material=glassMat});
   carRoot.updateMatrixWorld(true);
   function cz(arr){var b=new THREE.Box3();arr.forEach(function(o){b.expandByObject(o)});return b.getCenter(V).z}
   var fz=(cz(corners.FL)+cz(corners.FR))/2,rz=(cz(corners.RL)+cz(corners.RR))/2;
