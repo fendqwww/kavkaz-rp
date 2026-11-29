@@ -302,6 +302,7 @@
       if (gx < -20 && gx > -200 && gz > 520 && gz < 730) continue;
       if (Math.abs(gx) < 120 && gz < Z0 - 210 && gz > Z0 - 330) continue;
       if (Math.abs(gx) < 230 && CROSS.concat([Z1 + 13]).some(function (c) { return Math.abs(gz - c) < 34; })) continue;
+      if (Math.abs(gx) < 300 && gz < Z0 + 60) { if (R() < .7) for (var tp = 0; tp < 6; tp++) trees.push([gx + (R() - .5) * 60, gz + (R() - .5) * 60, 1 + R() * .5]); continue; }
       if (R() < .18) continue;
       var w2 = 26 + R() * 22, d2 = 22 + R() * 22, hgt = (Math.abs(gx) < 200 ? 15 : 18) + R() * (R() < .2 ? 55 : 22), cx2 = gx + (R() - .5) * 10, cz2 = gz + (R() - .5) * 10;
       (R() < .55 ? fillPanel : fillUp).push(boxUV(w2, hgt, d2, R() < .5 ? 3 : 3.6, R() < .5 ? 2.8 : 3.3, cx2, 0, cz2));
@@ -384,7 +385,7 @@
 
     return {
       query: query, bound: 900,
-      spawns: { plaza: { x: 0, z: Z0 - 120, th: 0 }, avenue: { x: -7.25, z: Z0 + 20, th: 0 }, garage: { x: 0, z: Z0 - 150, th: Math.PI * .8 } },
+      spawns: { plaza: { x: -7.25, z: Z0 + 20, th: 0 }, avenue: { x: -7.25, z: Z0 + 20, th: 0 }, garage: { x: -7.25, z: Z0 + 70, th: Math.PI * .85 } },
       stela: { x: 0, z: Z0 - 186, th: 0 }
     };
   }

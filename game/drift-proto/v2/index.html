@@ -23,8 +23,8 @@
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 input{touch-action:manipulation}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.safe{position:fixed;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#c{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block}
+.safe{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .safe [data-p]{pointer-events:auto}
 [hidden]{display:none!important}
 .sh{text-shadow:0 1px 2px rgba(0,0,0,.9)}
@@ -94,7 +94,7 @@ input{touch-action:manipulation}
 .pedal span{position:absolute;bottom:9px;left:0;right:0;text-align:center}
 .hand{width:74px;height:64px;border-radius:8px;font-weight:700;font-size:13px}
 .hand.on{background:rgba(229,83,75,.35);border-color:var(--red)}
-.shift{display:flex;flex-direction:column;gap:10px}
+.shift{position:absolute;right:0;bottom:calc(100% + 10px);display:flex;gap:10px}
 .shift .ctl{width:56px;height:56px;border-radius:8px;font-size:24px;font-weight:700}
 .sguBox{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 52px);width:clamp(210px,27vw,330px)}
 .hz{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}

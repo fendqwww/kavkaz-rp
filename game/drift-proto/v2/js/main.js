@@ -319,7 +319,7 @@
   var toastT = 0; function toast(t, cls) { var e = $('toast'); e.textContent = t; e.className = 'toast sh show ' + (cls || ''); toastT = 1.8; }
 
   // ---------- цикл ----------
-  function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  function resize() { var cv = $('c'), w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
   // резкость под устройство: держим ~60 кадров, не опускаемся ниже 1.1
   var fpsAcc = 0, fpsN = 0, prT = 0;
