@@ -366,7 +366,7 @@
     var fb = act ? flash(0) : 0, fr = act ? flash(.31) : 0;
     strobes.forEach(function (s) { var o = s.side > 0 ? fb : fr; s.core.material.opacity = o; s.halo.material.opacity = o * .85; });
     spill[0].material.opacity = fb * .55; spill[1].material.opacity = fr * .55;
-    paintMat.emissive.setRGB(fb * .03 + fr * .05, fr * .004, fb * .07); glassMat.emissive && glassMat.emissive.setRGB(fb * .05 + fr * .08, 0, fb * .1);
+
     // камера
     if (mode === 'garage') {
       if (!orbit.drag) orbit.a += dt * .18; var rr = carLen * .95 + 2.6;

@@ -1,5 +1,5 @@
 /* офлайн: ядро игры кэшируется сразу, модели и библиотеки — при первой загрузке */
-var V = 'kzd-v1', CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/physics.js', 'js/cars.js', 'js/city.js', 'js/audio.js', 'js/main.js', 'fonts/plate-font.woff2', 'img/logo.svg', 'img/icon-192.png'];
+var V = 'kzd-v2', CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/physics.js', 'js/cars.js', 'js/city.js', 'js/audio.js', 'js/main.js', 'fonts/plate-font.woff2', 'img/logo.svg', 'img/icon-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
