@@ -25,14 +25,41 @@
     N.tire.connect(N.tireF); N.tireF.connect(N.tireG); N.tireG.connect(N.master);
     N.turbo = c.createOscillator(); N.turbo.type = 'sine'; N.turboG = c.createGain(); N.turboG.gain.value = 0; N.turbo.connect(N.turboG); N.turboG.connect(N.master);
     N.nb = nb;
+    N.gr = c.createGain(); N.grLP = c.createBiquadFilter(); N.grLP.type = 'lowpass'; N.grLP.frequency.value = 9000; N.grLP.Q.value = .5; N.grG = c.createGain(); N.grG.gain.value = 0;
+    N.gr.connect(N.grLP); N.grLP.connect(N.grG); N.grG.connect(N.master);
+    N.idleG = c.createGain(); N.idleG.gain.value = 0; N.idleG.connect(N.master);
     [N.a, N.b, N.c, N.lfo, N.rasp, N.tire, N.tireL, N.turbo].forEach(function (o) { o.start(); });
     setCar(spec);
+  }
+  var bufs = {}, G = { buf: null, idle: null, next: 0, idleSrc: null };
+  function getBuf(name) {
+    if (bufs[name]) return bufs[name];
+    bufs[name] = fetch('sounds/' + name + '.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return new Promise(function (ok, no) { ctx.decodeAudioData(ab, ok, no); }); });
+    return bufs[name];
+  }
+  function loadSamples(s) {
+    if (!ctx || !s) return;
+    G.buf = null; if (G.idleSrc) { try { G.idleSrc.stop(); } catch (e) { } G.idleSrc = null; }
+    var want = s.snd;
+    getBuf(s.snd).then(function (b) { if (spec && spec.snd === want) G.buf = b; }, function () { });
+    getBuf(s.idleSnd).then(function (b) {
+      if (!spec || spec.snd !== want) return;
+      var src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.playbackRate.value = s.idleRate || 1; src.connect(N.idleG); src.start(); G.idleSrc = src;
+    }, function () { });
+  }
+  function grain(t, pos, amp) {
+    var L = .09, src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = G.buf; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + L / 2); g.gain.linearRampToValueAtTime(0, t + L);
+    src.connect(g); g.connect(N.gr);
+    var off = Math.max(0, Math.min(G.buf.duration - L - .01, pos + (Math.random() - .5) * .014));
+    src.start(t, off, L + .01);
   }
   function setCar(s) {
     spec = s; if (!ctx || !s) return;
     var cyl = s.cyl;
     N.ga.gain.value = cyl >= 8 ? .55 : .5; N.gb.gain.value = cyl === 4 ? .18 : cyl === 8 ? .6 : .35; N.gc.gain.value = cyl === 4 ? .22 : cyl === 12 ? .25 : .08;
     N.lfoG.gain.value = cyl === 8 ? .38 : cyl === 4 ? .12 : .06; N.sh.curve = shaper(ctx, cyl === 4 ? 9 : 5).curve;
+    loadSamples(s);
   }
   function pop(t0, big) {
     var s = ctx.createBufferSource(); s.buffer = N.nb; var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 600 + Math.random() * 500; f.Q.value = 1.5;
@@ -52,8 +79,18 @@
     var load = .35 + .65 * thr, cut = 260 + rpm * (.22 + .3 * thr);
     N.lp.frequency.setTargetAtTime(cut, t, k);
     var shifting = st.gear !== last.gear; if (shifting) { N.eng.gain.cancelScheduledValues(t); N.eng.gain.setValueAtTime(N.eng.gain.value, t); N.eng.gain.linearRampToValueAtTime(.02, t + .05); }
-    N.eng.gain.setTargetAtTime(live ? (.05 + .11 * load) * (rpm > spec.red * .99 ? .7 : 1) : 0, t + (shifting ? .12 : 0), .06);
-    N.raspF.frequency.setTargetAtTime(f * 3, t, k); N.raspG.gain.setTargetAtTime(live ? .015 + .04 * thr * rpm / spec.red : 0, t, .05);
+    var useS = !!G.buf;
+    N.eng.gain.setTargetAtTime(live && !useS ? (.05 + .11 * load) * (rpm > spec.red * .99 ? .7 : 1) : 0, t + (shifting ? .12 : 0), .06);
+    if (useS) {
+      var fr = Math.max(0, Math.min(1, (rpm - spec.idle) / (spec.red - spec.idle))), pos = fr * (G.buf.duration - .12);
+      var idleMix = 1 - Math.max(0, Math.min(1, (rpm - spec.idle) / 900));
+      N.grG.gain.setTargetAtTime(live ? (.25 + .55 * thr) * (1 - idleMix * .85) * (shifting ? .2 : 1) : 0, t, .05);
+      N.idleG.gain.setTargetAtTime(live ? .55 * idleMix + .05 : 0, t, .08);
+      N.grLP.frequency.setTargetAtTime(thr > .2 ? 9000 : 1600 + rpm * .25, t, .08);
+      if (G.next < t) G.next = t;
+      while (G.next < t + .12) { grain(G.next, pos, .9); G.next += .045; }
+    }
+    N.raspF.frequency.setTargetAtTime(f * 3, t, k); N.raspG.gain.setTargetAtTime(live && !useS ? .015 + .04 * thr * rpm / spec.red : 0, t, .05);
     var turbo = spec.cyl >= 8 && spec.id !== 'bmw7';
     N.turbo.frequency.setTargetAtTime(3000 + rpm * .9, t, .1); N.turboG.gain.setTargetAtTime(live && turbo ? .006 * thr * rpm / spec.red : 0, t, .15);
     // сброс газа на высоких оборотах: отстрелы и «пшик» турбины
