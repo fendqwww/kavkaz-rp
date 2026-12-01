@@ -40,7 +40,7 @@ return {
 	},
 
 	Liquor = {
-		name = 'Напитки', -- KAVKAZ: было Liquor Store (алкоголь в Нагорье не продаём)
+		name = 'Напитки', -- KAVKAZ: было Liquor Store (алкоголь в Чечне не продаём)
 		blip = {
 			id = 93, colour = 69, scale = 0.8
 		}, inventory = {

@@ -6,7 +6,7 @@ Config = {}
 
 -- наши модели в потоке и их доля (чем больше число, тем чаще)
 -- 11.11: тяжёлые текстуры перепакованы (setup/cars/repack_ytd.py, каждая машина ≤ 24 МБ видеопамяти) — все снова в потоке.
--- суперкары (jesko, chiron, roadster, cybertruck) в поток не ставим: на улицах Нагорья их почти нет.
+-- суперкары (jesko, chiron, roadster, cybertruck) в поток не ставим: на улицах Чечни их почти нет.
 Config.Models = {
     kv_priora  = 14,
     kv_vaz2114 = 12,
@@ -54,7 +54,7 @@ Config.SuppressVehicles = {
     'bodhi2', 'sadler', 'bison', 'bobcatxl', 'emperor2', 'tornado3', 'tornado4', 'voodoo2', 'ratloader',
 }
 
--- прохожие, которых в Нагорье нет: американская полиция, шерифы, банды Лос-Сантоса, реднеки
+-- прохожие, которых в Чечне нет: американская полиция, шерифы, банды Лос-Сантоса, реднеки
 Config.SuppressPeds = {
     's_m_y_cop_01', 's_f_y_cop_01', 's_m_y_sheriff_01', 's_f_y_sheriff_01', 's_m_y_hwaycop_01', 's_m_m_snowcop_01',
     'g_m_y_ballaeast_01', 'g_m_y_ballaorig_01', 'g_m_y_ballasout_01', 'g_f_y_ballas_01',

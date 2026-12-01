@@ -9,9 +9,9 @@ Config.Office = {
     blip = { sprite = 498, color = 3, scale = 0.8 },
 }
 
--- регионы (docs/vision/04-cars.md). 95 — Нагорск, основной.
+-- регионы (docs/vision/04-cars.md). 95 — Грозный, основной.
 Config.Regions = {
-    { code = '95', label = '95 — Нагорск' },
+    { code = '95', label = '95 — Грозный' },
     { code = '20', label = '20 — «старые» (машины старше 20 лет)' },
     { code = '05', label = '05 — соседняя республика' },
     { code = '06', label = '06 — соседняя республика' },
@@ -54,24 +54,24 @@ Config.Frames = {
     { id = 'none',      label = 'Без рамки', price = 0 },
     -- обычные
     { id = 'black',     label = 'Чёрная без надписи',            text = ' ', price = 500 },
-    { id = 'chrome',    label = 'Хром «Нагорск»',                text = 'НАГОРСК', color = '#c7ccd2', textColor = '#1d232a', price = 2500 },
-    { id = 'republic',  label = 'Республика Нагорье',            text = 'РЕСПУБЛИКА НАГОРЬЕ · 95', price = 1500 },
+    { id = 'chrome',    label = 'Хром «Грозный»',                text = 'ГРОЗНЫЙ', color = '#c7ccd2', textColor = '#1d232a', price = 2500 },
+    { id = 'republic',  label = 'Чеченская Республика',            text = 'ЧЕЧЕНСКАЯ РЕСПУБЛИКА · 95', price = 1500 },
     { id = 'lamyurt',   label = 'Лам-Юрт',                       text = 'ЛАМ-ЮРТ', price = 1500 },
     { id = 'sedayurt',  label = 'Седа-Юрт',                      text = 'СЕДА-ЮРТ', price = 1500 },
     { id = 'mountains', label = 'Горы зовут',                    text = 'ГОРЫ ЗОВУТ', color = '#1e3a2a', textColor = '#e8f1ea', price = 2000 },
     -- дилеры и автосервисы
-    { id = 'dealer',    label = 'Нагорье Моторс (дилер)',        text = 'НАГОРЬЕ МОТОРС', price = 1500 },
+    { id = 'dealer',    label = 'Грозный Моторс (дилер)',        text = 'ГРОЗНЫЙ МОТОРС', price = 1500 },
     { id = 'market',    label = 'Авторынок Ахмеда-Падишаха',     text = 'АВТОРЫНОК · АХМЕД-ПАДИШАХ', textColor = '#d9b44a', price = 2000 },
     { id = 'bislan',    label = 'Гараж Бислана',                 text = 'ГАРАЖ БИСЛАНА', textColor = '#ff5a4e', price = 2000 },
     { id = 'borz',      label = 'Борз Тюнинг',                   text = 'БОРЗ ТЮНИНГ', textColor = '#7fd3ff', price = 2000 },
     -- праздник
     { id = 'lovzar',    label = 'Ловзар (свадебная, белая)',     text = 'ЛОВЗАР', color = '#f3f1ec', textColor = '#a9822c', price = 3000 },
-    { id = 'gold',      label = 'Золотая',                       text = 'НАГОРЬЕ', color = '#1a1712', textColor = '#d4af37', price = 10000 },
+    { id = 'gold',      label = 'Золотая',                       text = 'ГРОЗНЫЙ', color = '#1a1712', textColor = '#d4af37', price = 10000 },
     -- служебные (только своим работам)
-    { id = 'taxi',      label = 'Такси (только таксистам)',      text = 'ТАКСИ НАГОРЬЕ', color = '#f5c400', textColor = '#111111', price = 0, jobs = { taxi = 0 } },
+    { id = 'taxi',      label = 'Такси (только таксистам)',      text = 'ТАКСИ ГРОЗНЫЙ', color = '#f5c400', textColor = '#111111', price = 0, jobs = { taxi = 0 } },
     { id = 'ems',       label = 'Скорая (только медикам)',       text = 'СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ', color = '#f4f4f4', textColor = '#d32f2f', price = 0, jobs = { ambulance = 0 } },
     { id = 'mchs',      label = 'МЧС (только сотрудникам)',      text = 'МЧС РОССИИ', color = '#1d3d8f', textColor = '#ffffff', price = 0, jobs = { fire = 0, mchs = 0 } },
-    { id = 'mvd',       label = 'МВД (только сотрудникам)',      text = 'МВД ПО РЕСПУБЛИКЕ НАГОРЬЕ', price = 0, jobs = { police = 0, sheriff = 0 } },
+    { id = 'mvd',       label = 'МВД (только сотрудникам)',      text = 'МВД ПО ЧЕЧЕНСКОЙ РЕСПУБЛИКЕ', price = 0, jobs = { police = 0, sheriff = 0 } },
     { id = 'fsb',       label = 'ФСБ (только сотрудникам)',      text = 'ФЕДЕРАЛЬНАЯ СЛУЖБА БЕЗОПАСНОСТИ', price = 0, jobs = { fsb = 0 } },
     { id = 'fso',       label = 'ФСО (только сотрудникам)',      text = 'ФСО РОССИИ', price = 0, jobs = { fso = 0 } },
 }

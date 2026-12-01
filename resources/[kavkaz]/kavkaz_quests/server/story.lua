@@ -280,7 +280,7 @@ function Q.startNode(src)
     for _, id in ipairs(LINES) do opts[#opts + 1] = { id = 'line_' .. id, label = Story[id].label .. ' — ' .. Story[id].intro } end
     local list, sum = budgetText()
     return {
-        npc = 'start', name = 'Республика Нагорье',
+        npc = 'start', name = 'Чеченская Республика',
         text = ('%s, ты вернулся на родину. В кармане %s. На первые два дня нужно примерно %s (%s), остальное — запас. Какой дорогой пойдёшь?')
             :format(Q.charName(src), Q.money(Config.StartMoney.cash + Config.StartMoney.bank), Q.money(sum), list),
         options = opts,

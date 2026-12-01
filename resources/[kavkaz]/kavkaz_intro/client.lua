@@ -109,7 +109,7 @@ local function landing()
     SetCamActive(cam, true)
     RenderScriptCams(true, false, 0, true, true)
     fadeIn(1500)
-    ui({ action = 'title', small = 'Республика Нагорье' })
+    ui({ action = 'title', small = 'Чеченская Республика' })
 
     local t0 = GetGameTimer()
     local pitch = math.deg(math.atan(dir.z, #dir.xy))

@@ -203,7 +203,7 @@ AddStateBagChangeHandler('kvLawMode', 'global', function(_, _, value)
     if not c then return end
     PlaySoundFrontend(-1, 'Event_Message_Purple', 'GTAO_FM_Events_Soundset', true)
     if value.id == 'normal' then
-        lib.notify({ title = 'Нагорье', description = 'режим отменён, город живёт в обычном режиме', type = 'inform', duration = 9000 })
+        lib.notify({ title = 'Чечня', description = 'режим отменён, город живёт в обычном режиме', type = 'inform', duration = 9000 })
     else
         lib.notify({ title = Law.ucfirst(c.label), description = c.text .. (value.by and ('\n— %s'):format(value.by) or ''), type = 'warning', duration = 12000 })
     end

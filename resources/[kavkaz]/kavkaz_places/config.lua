@@ -106,9 +106,6 @@ Config.Places = {
       ped = { model = 's_m_y_xmech_01', coords = vec4(1365.5, 3605.5, 34.9, 200.0) }, radius = 15.0, -- у мойки Песчаного, сверить
       blip = { sprite = 100, color = 3 } },
 
-    { id = 'repair_grapeseed', kind = 'repair', label = 'Шиномонтаж «24 часа»',
-      ped = { model = 's_m_y_xmech_02', coords = vec4(1700.6, 4790.9, 41.9, 90.0) }, radius = 15.0, -- Седа-Юрт, у заправки, сверить
-      blip = { sprite = 446, color = 5 } },
     { id = 'repair_senora', kind = 'repair', label = 'Шиномонтаж у трассы',
       ped = { model = 's_m_y_xmech_02', coords = vec4(2547.7, 2589.4, 37.9, 290.0) }, radius = 15.0, -- трасса «Кавказ», сверить
       blip = { sprite = 446, color = 5 } },
@@ -119,11 +116,8 @@ Config.Places = {
     { id = 'pharm_sandy', kind = 'store', store = 'pharmacy', label = 'Аптека «Здоровье» — Песчаный',
       ped = { model = 's_f_y_scrubs_01', coords = vec4(1834.5, 3677.0, 34.28, 210.0) }, radius = 3.0, -- сверить
       blip = { sprite = 51, color = 2 } },
-    { id = 'pharm_paleto', kind = 'store', store = 'pharmacy', label = 'Аптека «Здоровье» — Лам-Юрт',
-      ped = { model = 's_f_y_scrubs_01', coords = vec4(-251.5, 6329.0, 32.43, 315.0) }, radius = 3.0, -- сверить
-      blip = { sprite = 51, color = 2 } },
 
-    { id = 'post_center', kind = 'post', label = 'Почта Нагорска',
+    { id = 'post_center', kind = 'post', label = 'Почта Грозного',
       ped = { model = 'a_f_y_business_02', coords = vec4(438.5, -647.5, 28.5, 90.0) }, radius = 3.0, -- у автовокзала, сверить
       blip = { sprite = 568, color = 5 } },
 }

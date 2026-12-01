@@ -108,7 +108,7 @@ Q.handlers.zarema = function(src, st, choice)
     end
 
     if hasLicense(src) then
-        return Q.node('zarema', 'Права у тебя есть. Езди аккуратно, Нагорск маленький — все друг друга знают.')
+        return Q.node('zarema', 'Права у тебя есть. Езди аккуратно, Грозный маленький — все друг друга знают.')
     end
     local opts = {}
     if not st.theory then opts[#opts + 1] = { id = 'theory', label = 'Сдать теорию (бесплатно)' } end

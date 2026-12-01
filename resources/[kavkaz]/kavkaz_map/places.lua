@@ -12,13 +12,13 @@ Config.NavCategories = {
     { id = 'auto',  label = 'Авто', icon = 'car', desc = 'салоны, рынок, тюнинг, номера, права' },
     { id = 'quest', label = 'Люди города', icon = 'users', desc = 'к кому идти по заданиям' },
     { id = 'fun',   label = 'Отдых', icon = 'mug-hot', desc = 'набережная, мечеть, смотровые' },
-    { id = 'land',  label = 'Сёла и природа', icon = 'mountain-sun', desc = 'Лам-Юрт, Седа-Юрт, горы' },
+    { id = 'land',  label = 'Село и трасса', icon = 'mountain-sun', desc = 'Песчаный и трасса' },
 }
 
 -- места. blip = false — метку на карте уже ставит другой ресурс (не дублируем), в навигаторе место есть
 Config.Places = {
     -- с чего начать (09-start.md: автовокзал → Ислам → скутер → чайхана → автошкола → документы)
-    { cat = 'start', label = 'Автовокзал Нагорска', coords = vec3(462.2, -641.2, 28.5), desc = 'здесь ты приехал. Ислам подскажет, Заур даст скутер', blip = false },
+    { cat = 'start', label = 'Автовокзал Грозного', coords = vec3(462.2, -641.2, 28.5), desc = 'здесь ты приехал. Ислам подскажет, Заур даст скутер', blip = false },
     { cat = 'start', label = 'Ислам — помощь новичкам', coords = vec3(462.0, -645.5, 28.5), desc = 'спроси, с чего начать', blip = false },
     { cat = 'start', label = 'Прокат скутеров у Заура', coords = vec3(467.0, -644.0, 28.5), desc = 'скутер на сутки — 1 500 ₽', blip = false },
     { cat = 'start', label = 'Чайхана «У Румисы»', coords = vec3(-717.5, -911.5, 19.2), desc = 'еда, первая работа (доставка обедов), «Семёрка»', blip = false },
@@ -32,21 +32,18 @@ Config.Places = {
     { cat = 'jobs', label = 'Мусоровоз', coords = vec3(-322.2, -1546.0, 30.0), desc = 'нужны права', blip = false },
     { cat = 'jobs', label = 'Эвакуатор', coords = vec3(471.4, -1311.0, 29.2), desc = 'нужны права', blip = false },
     { cat = 'jobs', label = 'Дальнобойщик (порт)', coords = vec3(153.0, -3211.7, 5.9), desc = 'нужны права', blip = false },
-    { cat = 'jobs', label = 'Виноградник Седа-Юрта', coords = vec3(-1877.4, 2132.6, 127.9), desc = 'сбор урожая', blip = false },
-    { cat = 'jobs', label = '«Нагорье-ТВ»', coords = vec3(-598.4, -929.9, 24.0), desc = 'репортёр', blip = false },
+    { cat = 'jobs', label = '«Грозный-ТВ»', coords = vec3(-598.4, -929.9, 24.0), desc = 'репортёр', blip = false },
 
     -- госучреждения (метки — Config.Blips в config.lua)
     { cat = 'gov', label = 'Правительство Республики', coords = vec3(-544.9, -204.2, 38.2), blip = false },
-    { cat = 'gov', label = 'ГУ МВД по Республике Нагорье', coords = vec3(428.9, -984.5, 29.7), desc = 'полиция, ДПС, «Свадебный патруль»', blip = false },
+    { cat = 'gov', label = 'МВД по Чеченской Республике', coords = vec3(428.9, -984.5, 29.7), desc = 'полиция, ДПС, «Свадебный патруль»', blip = false },
     { cat = 'gov', label = 'ФСБ', coords = vec3(105.5, -745.5, 44.8), blip = false },
     { cat = 'gov', label = 'Республиканская больница', coords = vec3(298.7, -584.6, 43.3), blip = false },
     { cat = 'gov', label = 'Верховный суд', coords = vec3(236.6, -411.0, 48.1), blip = false },
     { cat = 'gov', label = 'МЧС', coords = vec3(199.8, -1643.8, 29.8), blip = false },
-    { cat = 'gov', label = 'Воинская часть', coords = vec3(-1589.6, 2793.0, 16.9), blip = false },
-    { cat = 'gov', label = 'ИК-1', coords = vec3(1846.0, 2586.0, 45.7), blip = false },
 
     -- авто
-    { cat = 'auto', label = 'Автосалон «Нагорье Моторс»', coords = vec3(-45.0, -1098.0, 26.4), desc = 'новые машины, тест-драйв', blip = false },
+    { cat = 'auto', label = 'Автосалон «Грозный Моторс»', coords = vec3(-45.0, -1098.0, 26.4), desc = 'новые машины, тест-драйв', blip = false },
     { cat = 'auto', label = 'Авторынок Ахмеда-Падишаха', coords = vec3(1150.0, -784.0, 57.6), desc = 'подержанные машины', blip = false },
     { cat = 'auto', label = 'Гараж Бислана (СГУ «Хазард»)', coords = vec3(731.0, -1088.0, 22.2), desc = 'крякалки, тонировка — «серый» тюнинг', blip = false },
     { cat = 'auto', label = 'МРЭО ГИБДД (номера)', coords = vec3(-541.0, -207.0, 38.2), desc = 'номера на машину, нужен паспорт', blip = false },
@@ -63,8 +60,6 @@ Config.Places = {
     -- отдых
     { cat = 'fun', label = 'Мечеть на набережной', coords = vec3(-1448.0, -1218.0, 4.0), desc = 'место тишины, без стрельбы и драк', blip = true, sprite = 305, color = 2 },
     { cat = 'fun', label = 'Колесо обозрения', coords = vec3(-1663.0, -1126.0, 13.0), blip = false },
-    { cat = 'fun', label = 'Смотровая Чилиад-Лам', coords = vec3(501.8, 5604.5, 797.9), blip = false },
-    { cat = 'fun', label = 'Канатная дорога', coords = vec3(-741.0, 5594.0, 41.6), blip = false },
     { cat = 'fun', label = 'Пляж и набережная', coords = vec3(-1550.0, -1050.0, 6.0), blip = false },
     -- еда (kavkaz_food ставит свои метки)
     { cat = 'fun', label = 'Шаурма у Расула', coords = vec3(454.6, -651.8, 28.2), desc = 'у автовокзала, шаурма 350 ₽', blip = false },
@@ -72,10 +67,7 @@ Config.Places = {
     { cat = 'fun', label = 'Шашлычная «Мангал»', coords = vec3(1175.4, 2696.8, 37.9), desc = 'у трассы на Песчаный', blip = false },
 
     -- сёла
-    { cat = 'land', label = 'Лам-Юрт (горное село)', coords = vec3(-200.0, 6300.0, 31.5), desc = 'отдел полиции, больница, свадебный зал', blip = false },
-    { cat = 'land', label = 'Седа-Юрт (фермы)', coords = vec3(1700.0, 4800.0, 42.0), blip = false },
     { cat = 'land', label = 'Песчаный (трасса, полк ДПС)', coords = vec3(1853.8, 3686.0, 34.3), blip = false },
-    { cat = 'land', label = 'Озеро Седа-Ам', coords = vec3(1300.0, 4200.0, 33.0), blip = false },
 }
 
 -- «Ближайшее»: ищем ближайшую метку этого вида на карте (её ставят магазины, заправки, банки…)
@@ -114,7 +106,7 @@ Config.BlipRules = {
     [68]  = { 'Штрафстоянка', 1 },
     [318] = { 'Работа: мусоровоз', 2 },
     [446] = { 'СТО', 5, keepNear = { vec3(731.0, -1088.0, 22.2) } },
-    [459] = { '«Нагорье-ТВ»', 3 },
+    [459] = { '«Грозный-ТВ»', 3 },
     [431] = { 'Ломбард', 5 },
     [365] = { 'Работа: переработка', 2 },
     [198] = { 'Работа: таксист', 5 },

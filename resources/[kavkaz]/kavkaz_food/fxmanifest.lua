@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'kavkaz_food'
-description 'KAVKAZ RP: забегаловки Нагорья — шаурма, чайхана, шашлычная; продавцы-NPC, меню в ₽, покупка на сервере'
+description 'KAVKAZ RP: забегаловки Чечни — шаурма, чайхана, шашлычная; продавцы-NPC, меню в ₽, покупка на сервере'
 version '0.1.0'
 
 shared_scripts {

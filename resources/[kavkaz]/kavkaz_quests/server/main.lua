@@ -131,7 +131,7 @@ local function nearNpc(src, npcId)
 end
 
 function Q.node(npcId, text, options)
-    return { npc = npcId, name = Config.Npcs[npcId] and Config.Npcs[npcId].name or 'Республика Нагорье', text = text, options = options or { { id = 'bye', label = 'До свидания' } } }
+    return { npc = npcId, name = Config.Npcs[npcId] and Config.Npcs[npcId].name or 'Чеченская Республика', text = text, options = options or { { id = 'bye', label = 'До свидания' } } }
 end
 
 lib.callback.register('kavkaz_quests:talk', function(src, npcId, choice)

@@ -244,11 +244,11 @@ end
 
 local blips = {}
 CreateThread(function()
-    -- посты ДПС и «сцены» (места Нагорья в зданиях GTA) устроены одинаково
+    -- посты ДПС и «сцены» (места Чечни в зданиях GTA) устроены одинаково
     local all = {}
     for _, p in ipairs(Config.Posts or {}) do all[#all + 1] = p end
     for _, p in ipairs(Config.Scenes or {}) do all[#all + 1] = p end
-    for _, p in ipairs(Config.Gates or {}) do all[#all + 1] = p end -- 15.11: стелы «НАГОРСК» на въездах
+    for _, p in ipairs(Config.Gates or {}) do all[#all + 1] = p end -- 15.11: стелы «ГРОЗНЫЙ» на въездах
     for _, post in ipairs(all) do
         if post.blip then
             local b = AddBlipForCoord(post.coords.x, post.coords.y, post.coords.z)
@@ -273,7 +273,7 @@ CreateThread(function()
     end
 end)
 
--- 15.11: задание «Четыре въезда» — проехал мимо стелы «НАГОРСК», сервер проверит и отметит (server.lua)
+-- 15.11: задание «Четыре въезда» — проехал мимо стелы «ГРОЗНЫЙ», сервер проверит и отметит (server.lua)
 for _, g in ipairs(Config.Gates or {}) do
     lib.points.new({
         coords = g.coords.xyz, distance = 40.0,

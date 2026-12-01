@@ -4,7 +4,7 @@ Config = {}
 -- автобаза в порту. координаты ангара и выдачи грузовиков взяты из qbx_truckerjob (там проверены).
 -- сверить: стандартный qbx_truckerjob стоит в 5 м — если он включён, его маркер рядом с нашим инспектором.
 Config.Depot = {
-    label = 'Автобаза «Нагорск-Транс»',
+    label = 'Автобаза «Грозный-Транс»',
     ped = { model = 's_m_m_trucker_01', coords = vec4(149.6, -3214.6, 5.9, 274.5) }, -- сверить
     truckSpawn = vec4(141.12, -3204.31, 5.85, 267.5),
     talk = 3.0,          -- с какого расстояния говорить с диспетчером
@@ -59,8 +59,6 @@ Config.Points = {
     { id = 'coast1',   label = 'магазин на побережье',      coords = vec3(-2959.92, 396.77, 15.02),  tags = { store = true } },
     { id = 'coast2',   label = '«24/7» у пляжа',            coords = vec3(-3047.58, 589.89, 7.78),   tags = { store = true } },
     { id = 'coast3',   label = '«24/7» на трассе у моря',   coords = vec3(-3245.85, 1008.25, 12.83), tags = { store = true } },
-    { id = 'paleto',   label = 'АЗС «24/7» у Палето',       coords = vec3(1735.54, 6416.28, 35.03),  tags = { fuel = true, store = true } },
-    { id = 'grape',    label = '«24/7» Грейпсид',           coords = vec3(1702.84, 4917.28, 42.22),  tags = { store = true } },
     { id = 'sandy',    label = '«24/7» Песчаный',           coords = vec3(1960.47, 3753.59, 32.26),  tags = { store = true } },
     { id = 'route68',  label = 'магазин на трассе 68',      coords = vec3(1169.27, 2707.7, 38.15),   tags = { store = true } },
     { id = 'harmony',  label = '«24/7» Степной',            coords = vec3(543.47, 2658.81, 42.17),   tags = { store = true } },
@@ -69,25 +67,18 @@ Config.Points = {
     { id = 'mirror',   label = 'АЗС у Зеркального парка',   coords = vec3(1155.97, -319.76, 69.2),   tags = { fuel = true, store = true } },
     { id = 'murrieta', label = 'винный на Мурьете',         coords = vec3(1119.78, -983.99, 46.29),  tags = { store = true } },
     -- сверить по игре:
-    { id = 'sawmill',  label = 'лесопилка Палето',          coords = vec3(-575.0, 5260.0, 70.5),     tags = { build = true } },
     { id = 'quarry',   label = 'карьер на трассе «Кавказ»', coords = vec3(2569.0, 2720.0, 42.9),     tags = { build = true } },
     { id = 'airfield', label = 'аэродром Песчаный',         coords = vec3(1712.0, 3280.0, 41.1),     tags = { build = true, tech = true } },
     { id = 'power',    label = 'электростанция',            coords = vec3(2670.0, 1600.0, 24.5),     tags = { build = true } },
-    { id = 'salon',    label = 'автосалон «Нагорье Моторс»', coords = vec3(-31.0, -1090.0, 26.4),    tags = { tech = true } },
+    { id = 'salon',    label = 'автосалон «Грозный Моторс»', coords = vec3(-31.0, -1090.0, 26.4),    tags = { tech = true } },
 }
 Config.UnloadRadius = 40.0
 
 -- посты ДПС (координаты те же, что у kavkaz_world Config.Posts: точка у трассы, сам пост встаёт у дороги рядом)
 Config.Posts = {
     { label = 'Пост ДПС «Восточный въезд»', coords = vec3(2341.0, -391.0, 68.0) },
-    { label = 'Пост ДПС «Западный»',        coords = vec3(-3003.0, 290.0, 14.0) },
-    { label = 'Пост ДПС «Мост»',            coords = vec3(-1608.0, 2826.0, 17.0) },
     { label = 'Пост ДПС «Гармония»',        coords = vec3(718.0, 2710.0, 39.0) },
-    { label = 'Пост ДПС «Сенора»',          coords = vec3(2517.0, 3027.0, 41.0) },
     { label = 'Пост ДПС «Песчаный»',        coords = vec3(1509.1, 3481.6, 35.2) },
-    { label = 'Пост ДПС «Песчаный-Восток»', coords = vec3(2134.9, 3770.8, 32.0) },
-    { label = 'Пост ДПС «Грейпсид»',        coords = vec3(1662.0, 4941.0, 41.0) },
-    { label = 'Пост ДПС «Палето»',          coords = vec3(-543.0, 6161.0, 6.0) },
 }
 Config.PostCheck = {
     nearRoute = 700.0,   -- пост считается «по пути», если до прямой маршрута меньше

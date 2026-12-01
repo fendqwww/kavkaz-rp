@@ -1,4 +1,4 @@
--- KAVKAZ: автосалон «Нагорье Моторс» продаёт только наш автопарк из resources/[kavkaz]/kavkaz_cars/cars.lua
+-- KAVKAZ: автосалон «Грозный Моторс» продаёт только наш автопарк из resources/[kavkaz]/kavkaz_cars/cars.lua
 -- (машины с sale = 'shop'). квестовые, рабочие и служебные машины здесь не продаются.
 -- лодки и авиация — как в оригинале qbx_vehicleshop. остальное в файле не менялось.
 local function kavkazCars()
@@ -96,7 +96,7 @@ return {
                 targetDistance = 1,
             },
             blip = {
-                label = 'Автосалон «Нагорье Моторс»', -- KAVKAZ
+                label = 'Автосалон «Грозный Моторс»', -- KAVKAZ
                 coords = vec3(-45.67, -1098.34, 26.42),
                 show = true,
                 sprite = 326,

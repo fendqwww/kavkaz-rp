@@ -180,7 +180,7 @@ Cars.List = {
       stub = 'rumpo', model = nil, placeholder = true, sale = 'job' },
     { spawn = 'kv_solaris_taxi', brand = 'Хёндай', name = 'Солярис такси', price = 850000, category = 'work', class = 'такси',
       stub = 'taxi', model = nil, placeholder = true, sale = 'job' },
-    { spawn = 'kv_liaz', brand = 'Нагорсктранс', name = 'городской автобус', price = 0, category = 'work', class = 'городской автобус',
+    { spawn = 'kv_liaz', brand = 'Грозгортранс', name = 'городской автобус', price = 0, category = 'work', class = 'городской автобус',
       stub = 'bus', model = 'kv_liaz', placeholder = false,
       mb = 7.1, tex = '2K (ужато)', source = 'архив design-x4 (скачал основатель)', author = 'неизвестен', license = 'двухэтажный городской автобус', sale = 'job' },
     { spawn = 'kv_tow', brand = 'ГАЗ', name = 'эвакуатор', price = 0, category = 'work', class = 'эвакуатор',

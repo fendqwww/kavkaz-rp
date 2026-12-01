@@ -123,7 +123,7 @@
   <div class="win">
     <header>
       <div class="emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11"/><path d="M9 7l4 0"/><path d="M9 11l4 0"/></svg></div>
-      <div><h1>МРЭО ГИБДД</h1><p>Регистрация транспортных средств · Нагорск</p></div>
+      <div><h1>МРЭО ГИБДД</h1><p>Регистрация транспортных средств · Грозный</p></div>
       <div class="grow"></div>
       <button class="close" id="close" title="Закрыть (Esc)">✕</button>
     </header>
@@ -399,17 +399,17 @@ function mock(body) {
 if (preview) {
   document.body.classList.add('preview');
   S = {
-    region: '95', regions: [{ code: '95', label: '95 — Нагорск' }, { code: '20', label: '20 — «старые»' }, { code: '05', label: '05 — соседняя республика' }],
+    region: '95', regions: [{ code: '95', label: '95 — Грозный' }, { code: '20', label: '20 — «старые»' }, { code: '05', label: '05 — соседняя республика' }],
     prices: { window: 7000, choose: 25000, dps: 3000, dpsShare: 1000, swap: 2000, commission: 0.05, foreign: 50000 },
     styles: [{ id: 'ru', label: 'Россия', sale: 'window' }, { id: 'ru_taxi', label: 'Такси (жёлтый)', sale: 'job' }, { id: 'kz', label: 'Казахстан', sale: 'foreign' },
       { id: 'by', label: 'Беларусь', sale: 'foreign' }, { id: 'am', label: 'Армения', sale: 'foreign' }, { id: 'ge', label: 'Грузия', sale: 'foreign' }, { id: 'az', label: 'Азербайджан', sale: 'foreign' }],
     passport: { ok: true, firstname: 'Ахмед', lastname: 'Умаров', birthdate: '14.03.1998', number: 'KZR48213' },
     frames: [{ id: 'none', label: 'Без рамки', price: 0 }, { id: 'black', label: 'Чёрная без надписи', text: ' ', price: 500 },
-      { id: 'chrome', label: 'Хром «Нагорск»', text: 'НАГОРСК', color: '#c7ccd2', textColor: '#1d232a', price: 2500 },
+      { id: 'chrome', label: 'Хром «Грозный»', text: 'ГРОЗНЫЙ', color: '#c7ccd2', textColor: '#1d232a', price: 2500 },
       { id: 'market', label: 'Авторынок Ахмеда-Падишаха', text: 'АВТОРЫНОК · АХМЕД-ПАДИШАХ', textColor: '#d9b44a', price: 2000 },
       { id: 'bislan', label: 'Гараж Бислана', text: 'ГАРАЖ БИСЛАНА', textColor: '#ff5a4e', price: 2000 },
       { id: 'lovzar', label: 'Ловзар (свадебная, белая)', text: 'ЛОВЗАР', color: '#f3f1ec', textColor: '#a9822c', price: 3000 },
-      { id: 'gold', label: 'Золотая', text: 'НАГОРЬЕ', color: '#1a1712', textColor: '#d4af37', price: 10000 },
+      { id: 'gold', label: 'Золотая', text: 'ГРОЗНЫЙ', color: '#1a1712', textColor: '#d4af37', price: 10000 },
       { id: 'fso', label: 'ФСО (только сотрудникам)', text: 'ФСО РОССИИ', price: 0 }],
     vehicles: [
       { id: 1, label: 'Mercedes-Benz G63', plate: 'K013PA95', pretty: 'К 013 РА 95', style: 'ru', frameText: 'ФСО РОССИИ', registered: true, state: 1 },

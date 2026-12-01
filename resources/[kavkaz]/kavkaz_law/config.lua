@@ -24,7 +24,7 @@ Config.Orgs = {
         stationLabel = 'Отдел ГИБДД',
     },
     fsb = {
-        label = 'ФСБ', full = 'Управление ФСБ по Нагорью',
+        label = 'ФСБ', full = 'Управление ФСБ по Чеченской Республике',
         ped = 's_m_y_blackops_01',          -- в нашей сборке (kv_peds) — форма ФСБ
         cars = { 'kv_lc300', 'kv_camry70', 'fbi2' },
         carColor = 0, plateIndex = 0,        -- чёрная машина, обычный номер
@@ -47,19 +47,11 @@ Config.AdminIsLeader = true -- админ (kavkaz_admin уровень ≥ 1) �
 ---------------------------------------------------------------------------
 Config.Posts = {
     { id = 'vostok',        label = 'Пост ДПС «Восточный въезд»', coords = vec4(2341.0, -391.0, 68.0, 0.0),  org = 'dps', normal = true },
-    { id = 'zapad',         label = 'Пост ДПС «Западный»',        coords = vec4(-3003.0, 290.0, 14.0, 0.0),  org = 'dps', normal = true },
-    { id = 'zancudo',       label = 'Пост ДПС «Мост»',            coords = vec4(-1608.0, 2826.0, 17.0, 0.0), org = 'dps', normal = false },
     { id = 'harmony',       label = 'Пост ДПС «Гармония»',        coords = vec4(718.0, 2710.0, 39.0, 0.0),   org = 'dps', normal = true },
-    { id = 'senora',        label = 'Пост ДПС «Сенора»',          coords = vec4(2517.0, 3027.0, 41.0, 0.0),  org = 'dps', normal = false },
     { id = 'peschany',      label = 'Пост ДПС «Песчаный»',        coords = vec4(1509.1, 3481.6, 35.2, 0.0),  org = 'dps', normal = true },
-    { id = 'peschany_east', label = 'Пост ДПС «Песчаный-Восток»', coords = vec4(2134.9, 3770.8, 32.0, 0.0),  org = 'dps', normal = false },
-    { id = 'grapeseed',     label = 'Пост ДПС «Грейпсид»',        coords = vec4(1662.0, 4941.0, 41.0, 0.0),  org = 'dps', normal = false },
-    { id = 'paleto',        label = 'Пост ДПС «Палето»',          coords = vec4(-543.0, 6161.0, 6.0, 0.0),   org = 'mixed', normal = true },
-    -- въезды в Нагорск (у стел kavkaz_world Config.Gates, пост на 35 м дальше по дороге, чтобы не встать на стелу)
+    -- въезды в Грозный (у стел kavkaz_world Config.Gates, пост на 35 м дальше по дороге, чтобы не встать на стелу)
     { id = 'gate_airport', label = 'КПП «Аэропорт»',   coords = vec4(-845.0, -2460.0, 13.0, 0.0), org = 'fsb', gate = true, shift = 35.0 },
     { id = 'gate_east',    label = 'КПП «Восток»',     coords = vec4(2443.0, -476.0, 70.0, 0.0),  org = 'fsb', gate = true, shift = 35.0 },
-    { id = 'gate_north',   label = 'КПП «Север»',      coords = vec4(1700.0, 1460.0, 84.0, 0.0),  org = 'fsb', gate = true, shift = 35.0 },
-    { id = 'gate_west',    label = 'КПП «Побережье»',  coords = vec4(-3080.0, 791.0, 18.0, 0.0),  org = 'fsb', gate = true, shift = 35.0 },
 }
 Config.MaxTempPosts = 6        -- временные посты лидера («поставить пост здесь»)
 Config.PostSpawnDistance = 170.0
@@ -68,7 +60,7 @@ Config.PostSpawnDistance = 170.0
 Config.PostProps = {
     { model = 'prop_portacabin01', offset = vec3(-6.0, -1.0, 0.0), heading = 90.0 },
     { model = 'prop_flag_russia', offset = vec3(-9.5, 2.0, 0.0), heading = 0.0 },
-    { model = 'prop_flag_scotland', offset = vec3(-12.0, 2.0, 0.0), heading = 0.0 }, -- флаг Нагорска (kv_props)
+    { model = 'prop_flag_scotland', offset = vec3(-12.0, 2.0, 0.0), heading = 0.0 }, -- флаг Грозного (kv_props)
     { model = 'prop_sec_barrier_ld_01a', offset = vec3(1.5, 4.0, 0.0), heading = 90.0 },
     { model = 'prop_worklight_03b', offset = vec3(-2.5, 3.0, 0.0), heading = 20.0 },
 }
@@ -81,7 +73,7 @@ Config.ConeModel = 'prop_roadcone02a'
 Config.Modes = {
     normal    = { label = 'обычный режим', check = { 60, 120 }, player = 0.12, patrols = 0, minutes = 0 },
     enhanced  = { label = 'усиленный режим', check = { 30, 60 }, player = 0.30, patrols = 1, minutes = 30,
-                  text = 'в Нагорье введён усиленный режим: все посты ДПС работают, проверки документов чаще' },
+                  text = 'в Чечне введён усиленный режим: все посты ДПС работают, проверки документов чаще' },
     intercept = { label = 'план «Перехват»', check = { 12, 22 }, player = 0.85, patrols = 2, minutes = 20,
                   text = 'объявлен план «Перехват»: на въездах КПП, на постах проверяют каждую машину, патрули на улицах' },
     kto       = { label = 'режим КТО', check = { 15, 30 }, player = 0.60, patrols = 2, minutes = 30,
